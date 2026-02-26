@@ -1,0 +1,23 @@
+services:
+  # Azure TTS代理服务
+  - type: web
+    name: azure-tts-proxy
+    env: node
+    region: oregon  # 或选择其他区域: frankfurt, ohio, singapore等
+    plan: free  # 免费计划，有限制
+    branch: main
+    buildCommand: echo "No build needed for Node.js"
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: AZURE_TTS_API_KEY
+        sync: false  # 手动设置，不同步到Git
+      - key: AZURE_TTS_REGION
+        value: eastus
+      - key: AZURE_TTS_DEFAULT_VOICE
+        value: cy-GB-NiaNeural
+      - key: AZURE_TTS_OUTPUT_FORMAT
+        value: audio-24khz-96kbitrate-mono-mp3
+      - key: ALLOWED_ORIGINS
+        value: https://gosleep2018.github.io,http://localhost:8000
